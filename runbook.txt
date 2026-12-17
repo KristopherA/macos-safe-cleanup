@@ -21,7 +21,7 @@ Limits:
 
 2. BEFORE YOU START
 -------------------
-1. Log on as the user whose files you want to clean.
+1. Log in as the user whose files you want to clean.
 2. Close the applications that you use. An open application can make a cache
    again during the cleanup.
 3. Make sure that you have a backup of important files.
@@ -40,13 +40,16 @@ Limits:
 2. Make sure that the header shows "Mode: DRY-RUN" and the correct level.
 3. Read each line with WOULD REMOVE. Make sure that you agree with each item.
 4. Read each line with KEPT or SKIPPED. These items stay.
-5. If an item must stay, do not continue. Change the settings if applicable.
+5. If an item that is listed with WOULD REMOVE must stay, stop. Do not run the
+   --apply step. If applicable, change the settings.
 
 5. APPLY THE CLEANUP
 --------------------
+The script removes files only when you give --apply.
 1. Run: ./macos-safe-cleanup.sh --apply
 2. For the broad level, run: ./macos-safe-cleanup.sh --apply --level broad
-3. The script removes the items that the dry run listed.
+3. The script removes the items that the dry run listed. The deny list still
+   protects the keychains, the browser data and the user files.
 
 6. READ THE LOG
 ---------------
