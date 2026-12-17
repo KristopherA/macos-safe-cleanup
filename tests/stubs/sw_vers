@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stub for sw_vers(1). The script does not call it; present so a call would not reach a real tool.
+case "$1" in
+  -productVersion) echo "14.6.1" ;;
+  *) printf 'ProductName:\t\tmacOS\nProductVersion:\t\t14.6.1\nBuildVersion:\t\t23G93\n' ;;
+esac

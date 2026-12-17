@@ -1,0 +1,13 @@
+# Example settings for macos-safe-cleanup (placeholder values).
+# One KEY=VALUE on each line. Lines that start with # are comments.
+# The deny list is hard-coded in the script. The settings cannot change it.
+
+# Remove log files in ~/Library/Logs that are older than this number of days (safe level).
+OLD_DAYS=30
+# Remove temp files in $TMPDIR that are older than this number of days.
+TEMP_DAYS=7
+
+# Extra paths, relative to the home folder, separated by ":".
+# Absolute paths and ".." are refused. Paths on the deny list are refused.
+EXTRA_SAFE_PATHS=
+EXTRA_BROAD_PATHS=

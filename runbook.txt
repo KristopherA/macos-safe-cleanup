@@ -1,0 +1,73 @@
+MACOS SAFE CLEANUP - RUNBOOK
+=============================
+Script:   macos-safe-cleanup.sh, version 0.1.0
+Audience: the user who runs the script on their own macOS account
+The checks were static only. Nobody has run the script on a real Mac.
+All examples use placeholder values, such as "alice".
+
+1. PURPOSE AND LIMITS
+---------------------
+The script removes user caches, old logs and old temp files to free disk space.
+The default mode is a dry run. A dry run only lists what the script would remove.
+Limits:
+- The script cleans only the home folder of the user who runs it and the temp
+  folder of the user. It does not clean system folders.
+- The script never removes bookmarks, passwords, keychains, browser profiles or
+  user files.
+- The script does not follow symbolic links. It does not empty the Trash.
+- The script does not run as root.
+- A removed cache is made again by the application when necessary. The first
+  start of the application can be slower.
+
+2. BEFORE YOU START
+-------------------
+1. Log on as the user whose files you want to clean.
+2. Close the applications that you use. An open application can make a cache
+   again during the cleanup.
+3. Make sure that you have a backup of important files.
+
+3. DO A DRY RUN
+---------------
+1. Open Terminal.
+2. Go to the folder of the script.
+3. Run: ./macos-safe-cleanup.sh
+4. For the broad level, run: ./macos-safe-cleanup.sh --level broad
+5. To use a settings file, add: --config conf/cleanup.conf.example
+
+4. REVIEW THE LIST
+------------------
+1. Open cleanup-log.txt, or read the output on the screen.
+2. Make sure that the header shows "Mode: DRY-RUN" and the correct level.
+3. Read each line with WOULD REMOVE. Make sure that you agree with each item.
+4. Read each line with KEPT or SKIPPED. These items stay.
+5. If an item must stay, do not continue. Change the settings if applicable.
+
+5. APPLY THE CLEANUP
+--------------------
+1. Run: ./macos-safe-cleanup.sh --apply
+2. For the broad level, run: ./macos-safe-cleanup.sh --apply --level broad
+3. The script removes the items that the dry run listed.
+
+6. READ THE LOG
+---------------
+1. Open cleanup-log.txt.
+2. Make sure that the header shows "Mode: APPLY".
+3. Each line for an item shows the action, the size in KB, the path and the
+   reason.
+4. The summary shows the count and the total size for each action.
+5. If a line shows FAILED, the removal of that item failed. The exit code is 3.
+
+7. EXIT CODES
+-------------
+0  The run completed.
+2  An input or settings error, a refused path, or the script ran as root.
+3  At least one removal failed in --apply mode.
+
+8. SETTINGS
+-----------
+OLD_DAYS=30          Age limit for log files at the safe level, in days.
+TEMP_DAYS=7          Age limit for temp files, in days.
+EXTRA_SAFE_PATHS=    Extra paths for the safe level, relative to the home folder.
+EXTRA_BROAD_PATHS=   Extra paths for the broad level, relative to the home folder.
+Separate more than one extra path with ":". The script refuses absolute paths,
+"..", and paths on the deny list.

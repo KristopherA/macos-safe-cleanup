@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stub for id(1). MSC_STUB_UID sets the reported uid.
+if [ "$1" = "-u" ]; then echo "${MSC_STUB_UID:-501}"; exit 0; fi
+if [ "${MSC_STUB_UID:-501}" = "0" ]; then echo root; else echo alice; fi

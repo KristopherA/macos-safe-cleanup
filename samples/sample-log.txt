@@ -1,0 +1,32 @@
+macos-safe-cleanup log
+Script version: 0.1.0
+Mode: DRY-RUN
+Level: safe
+Home folder: /Users/alice
+Temp folder: /private/var/folders/xx/example/T
+Settings: OLD_DAYS=30 TEMP_DAYS=7 EXTRA_SAFE_PATHS= EXTRA_BROAD_PATHS=
+Run time (UTC): 2026-12-01T10:00:00Z
+
+ITEMS
+ACTION           SIZE_KB  PATH (reason)
+KEPT                   4  /Users/alice/Library/Caches/Bookmarks (deny list)
+KEPT                   8  /Users/alice/Library/Caches/Cookies (deny list)
+KEPT                   8  /Users/alice/Library/Caches/Homebrew (developer cache, broad level only)
+WOULD REMOVE           8  /Users/alice/Library/Caches/com.example.app (cache)
+SKIPPED                0  /Users/alice/Library/Caches/link-file (symbolic link)
+SKIPPED                0  /Users/alice/Library/Caches/link-out (symbolic link)
+KEPT                   8  /Users/alice/Library/Caches/pip (developer cache, broad level only)
+WOULD REMOVE           4  /Users/alice/Library/Caches/top.cache (cache)
+WOULD REMOVE           4  /Users/alice/Library/Logs/ExampleApp/old2.log (log)
+KEPT                   4  /Users/alice/Library/Logs/History (deny list)
+KEPT                   4  /Users/alice/Library/Logs/new.log (log file not older than 30 days)
+WOULD REMOVE           4  /Users/alice/Library/Logs/old.log (log)
+KEPT                   4  /private/var/folders/xx/example/T/new.tmp (temp file not older than 7 days)
+WOULD REMOVE           4  /private/var/folders/xx/example/T/old.tmp (temp)
+
+SUMMARY
+WOULD REMOVE  count=5 size_kb=24
+REMOVED       count=0 size_kb=0
+SKIPPED       count=2 size_kb=0
+KEPT          count=7 size_kb=40
+FAILED        count=0 size_kb=0
